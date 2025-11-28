@@ -1,0 +1,45 @@
+========================================
+备份文件传输到新服务器 - 快速指南
+========================================
+
+📦 需要传输的文件:
+1. 项目压缩包: openim-projects_*.tar.gz (~34MB)
+2. 数据库备份包: database_backup_*.tar.gz (~133MB)
+
+🚀 方法一：使用快速传输脚本（推荐）
+----------------------------------------
+./quick_transfer.sh root@新服务器IP /目标目录
+
+示例:
+  ./quick_transfer.sh root@192.168.1.100 /backup
+
+🚀 方法二：使用 SCP 命令
+----------------------------------------
+# 传输项目压缩包
+scp /www/server/server/openim-projects_*.tar.gz root@新服务器IP:/backup/
+
+# 传输数据库备份包
+scp /www/server/server/database_backup_*.tar.gz root@新服务器IP:/backup/
+
+🚀 方法三：使用 RSYNC（支持断点续传，推荐大文件）
+----------------------------------------
+rsync -avz --progress /www/server/server/database_backup_*.tar.gz root@新服务器IP:/backup/
+
+🚀 方法四：使用 HTTP 临时服务器
+----------------------------------------
+# 在当前服务器启动
+cd /www/server/server
+python3 -m http.server 8080
+
+# 在新服务器下载
+wget http://当前服务器IP:8080/database_backup_*.tar.gz
+
+✅ 传输后验证
+----------------------------------------
+# 在新服务器检查文件
+ls -lh /backup/*.tar.gz
+
+# 验证文件完整性
+md5sum -c /backup/backup_checksums.md5
+
+📖 详细说明请查看: transfer_guide.md

@@ -1,0 +1,8 @@
+# 排除不需要上传的文件
+*.log
+logs/
+_output/
+node_modules/
+vendor/
+tmp/
+.git/

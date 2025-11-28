@@ -1,0 +1,29 @@
+========================================
+如何合并分割的备份文件
+========================================
+
+备份文件已分割为多个部分（因为 GitHub 限制单文件 100MB）
+
+📦 分割文件:
+- database_backup_20251128_185705.tar.gz.partaa (90MB)
+- database_backup_20251128_185705.tar.gz.partab (43MB)
+
+🔧 合并方法:
+----------------------------------------
+# 方法 1: 使用 cat 命令（推荐）
+cat database_backup_20251128_185705.tar.gz.part* > database_backup_20251128_185705.tar.gz
+
+# 方法 2: 使用 split 命令的合并方式
+cat database_backup_20251128_185705.tar.gz.partaa database_backup_20251128_185705.tar.gz.partab > database_backup_20251128_185705.tar.gz
+
+✅ 验证合并后的文件:
+----------------------------------------
+# 检查文件大小
+ls -lh database_backup_20251128_185705.tar.gz
+
+# 验证文件完整性
+md5sum database_backup_20251128_185705.tar.gz
+# 应该与 backup_checksums.md5 中的值匹配
+
+# 测试解压（不实际解压）
+tar -tzf database_backup_20251128_185705.tar.gz | head -5
